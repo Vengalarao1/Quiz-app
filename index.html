@@ -1,68 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Simple E‑Commerce — Single File Demo</title>
-  <style>
-    :root{--accent:#0ea5a4;--bg:#f6f8fa;--card:#ffffff;--muted:#6b7280}
-    *{box-sizing:border-box}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#0f172a;margin:0;background:var(--bg);}
-    header{background:linear-gradient(90deg, #06b6d4 0%, #0ea5a4 100%);color:white;padding:18px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{width:44px;height:44px;border-radius:8px;background:white;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
-    .search{flex:1;max-width:560px;margin:0 16px;display:flex}
-    .search input{flex:1;padding:10px 12px;border-radius:8px 0 0 8px;border:0;outline:0}
-    .search button{padding:10px 12px;border:0;background:rgba(255,255,255,0.15);color:white;border-radius:0 8px 8px 0}
-    .header-actions{display:flex;gap:12px;align-items:center}
-    .btn{background:var(--card);padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
-
-    main{max-width:1100px;margin:28px auto;padding:0 16px 80px}
-    .hero{display:flex;gap:24px;align-items:center;margin-bottom:20px}
-    .hero .left{flex:1}
-    .hero h1{margin:0;font-size:28px}
-    .hero p{color:var(--muted);margin:8px 0 0}
-
-    .controls{display:flex;gap:12px;align-items:center;margin:18px 0}
-    .controls select{padding:8px;border-radius:8px;border:1px solid #e6e9ef}
-
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(12,16,25,0.06);display:flex;flex-direction:column}
-    .thumb{height:150px;border-radius:8px;background-size:cover;background-position:center;margin-bottom:10px}
-    .title{font-weight:600;margin:6px 0}
-    .price{font-weight:700}
-    .muted{color:var(--muted);font-size:13px}
-    .card-actions{margin-top:auto;display:flex;gap:8px}
-    .pill{padding:6px 8px;border-radius:999px;border:1px solid #eef2f7;font-size:13px}
-
-    /* cart drawer */
-    .cart-drawer{position:fixed;right:18px;bottom:18px;z-index:60}
-    .cart-button{background:var(--accent);color:white;padding:12px 14px;border-radius:12px;border:0;box-shadow:0 8px 26px rgba(14,165,164,0.25);cursor:pointer}
-    .drawer{position:fixed;right:0;top:0;height:100%;width:360px;max-width:92vw;background:var(--card);box-shadow:-24px 0 40px rgba(11,14,24,0.12);transform:translateX(110%);transition:transform .28s;z-index:80;padding:18px;display:flex;flex-direction:column}
-    .drawer.open{transform:translateX(0)}
-    .drawer h3{margin:0 0 10px}
-    .cart-list{overflow:auto;flex:1;padding-right:8px}
-    .cart-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed #eef2f7}
-    .cart-item img{width:56px;height:56px;border-radius:8px;object-fit:cover}
-    .qty-controls{display:flex;gap:6px;align-items:center}
-    .footer-checkout{display:flex;flex-direction:column;gap:8px;padding-top:12px}
-    .checkout-btn{background:var(--accent);color:white;padding:12px;border-radius:10px;border:0;cursor:pointer}
-
-    footer{margin-top:36px;padding:18px;text-align:center;color:var(--muted)}
-
-    /* responsive tweaks */
-    @media (max-width:640px){
-      .hero{flex-direction:column;align-items:flex-start}
-      .search{order:3;width:100%;max-width:100%;margin-top:8px}
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExpressShop - Modern E-Commerce Demo</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <div class="brand">
       <div class="logo">E</div>
       <div>
-        <div style="font-weight:700">ExpressShop</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.9)">Simple demo store</div>
+        <div class="brand-name">ExpressShop</div>
+        <div class="brand-tagline">Simple demo store</div>
       </div>
     </div>
 
@@ -85,9 +35,9 @@
         <p>Responsive single-file demo e-commerce site. Add products to cart, search, sort, and checkout (demo only).</p>
       </div>
       <div>
-        <div style="background:var(--card);padding:12px;border-radius:8px;box-shadow:0 6px 18px rgba(12,16,25,0.04)">
-          <div style="font-size:12px;color:var(--muted)">Cart total</div>
-          <div style="font-weight:700;font-size:18px">₹ <span id="cartTotal">0.00</span></div>
+        <div class="cart-summary">
+          <div class="cart-label">Cart total</div>
+          <div class="cart-total">₹ <span id="cartTotal">0.00</span></div>
         </div>
       </div>
     </section>
@@ -101,7 +51,7 @@
         <option value="price-asc">Price: Low → High</option>
         <option value="price-desc">Price: High → Low</option>
       </select>
-      <div style="margin-left:auto" class="muted">Demo only — no payments</div>
+      <div class="demo-notice muted">Demo only — no payments</div>
     </div>
 
     <section class="grid" id="productsGrid">
@@ -109,7 +59,7 @@
     </section>
 
     <footer>
-      Built with ❤️ — single-file demo. Modify freely.
+      Built with ❤️ — multi-file demo. Modify freely.
     </footer>
   </main>
 
@@ -118,7 +68,7 @@
   </div>
 
   <aside class="drawer" id="cartDrawer" aria-hidden="true">
-    <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="drawer-header">
       <h3>Your Cart</h3>
       <button class="btn" id="closeCart">Close</button>
     </div>
@@ -126,157 +76,14 @@
       <div class="muted">No items yet — add something!</div>
     </div>
     <div class="footer-checkout">
-      <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="subtotal">
         <div class="muted">Subtotal</div>
-        <div style="font-weight:700">₹ <span id="subtotal">0.00</span></div>
+        <div class="subtotal-amount">₹ <span id="subtotal">0.00</span></div>
       </div>
       <button class="checkout-btn" onclick="checkout()">Checkout (demo)</button>
     </div>
   </aside>
 
-  <script>
-    // Sample product data (would normally come from a server)
-    const products = [
-      {id:1,title:'Classic White T‑Shirt',price:499.00,category:'Clothing',desc:'Comfortable cotton tee',img:'https://images.unsplash.com/photo-1551854838-1b0b8f7d7b7b?auto=format&fit=crop&w=800&q=60'},
-      {id:2,title:'Wireless Headphones',price:2299.00,category:'Electronics',desc:'Over-ear Bluetooth with good bass',img:'https://images.unsplash.com/photo-1518444027082-22a5b8b7f6d5?auto=format&fit=crop&w=800&q=60'},
-      {id:3,title:'Running Shoes',price:3499.00,category:'Footwear',desc:'Lightweight running shoes',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=60'},
-      {id:4,title:'Ceramic Coffee Mug',price:349.00,category:'Home',desc:'350ml mug, dishwasher-safe',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=60'},
-      {id:5,title:'Minimal Backpack',price:1999.00,category:'Accessories',desc:'15L everyday backpack',img:'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=60'},
-      {id:6,title:'Scented Candle',price:399.00,category:'Home',desc:'Soy wax candle — lavender',img:'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=60'}
-    ];
-
-    // App state
-    let cart = {};
-    let filtered = [...products];
-
-    // Init
-    const catFilter = document.getElementById('categoryFilter');
-    const grid = document.getElementById('productsGrid');
-    const cartCount = document.getElementById('cartCount');
-    const cartTotal = document.getElementById('cartTotal');
-    const subtotalEl = document.getElementById('subtotal');
-    const resultCount = document.getElementById('resultCount');
-
-    function init(){
-      // populate categories
-      const cats = ['all', ...new Set(products.map(p=>p.category))];
-      cats.forEach(c=>{
-        const opt = document.createElement('option');opt.value=c;opt.textContent = c==='all'? 'All categories': c;catFilter.appendChild(opt);
-      });
-      renderProducts();
-      document.getElementById('openCart').addEventListener('click',()=>toggleCart(true));
-      document.getElementById('openCartMobile').addEventListener('click',()=>toggleCart(true));
-      document.getElementById('closeCart').addEventListener('click',()=>toggleCart(false));
-    }
-
-    function renderProducts(){
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const cat = catFilter.value;
-      let list = products.filter(p => (cat==='all' || p.category===cat));
-      if(q) list = list.filter(p => (p.title + ' ' + p.desc + ' ' + p.category).toLowerCase().includes(q));
-
-      const sort = document.getElementById('sortBy').value;
-      if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
-      if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
-
-      filtered = list;
-      grid.innerHTML = '';
-      resultCount.textContent = list.length + ' items';
-      list.forEach(p => {
-        const el = document.createElement('article');el.className='card';
-        el.innerHTML = `
-          <div class="thumb" style="background-image:url('${p.img}')" aria-hidden="true"></div>
-          <div class="title">${p.title}</div>
-          <div class="muted">${p.category}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-            <div class="price">₹ ${p.price.toFixed(2)}</div>
-            <div class="pill">${p.desc}</div>
-          </div>
-          <div class="card-actions">
-            <button class="btn" onclick="addToCart(${p.id})">Add to cart</button>
-            <button class="btn" onclick="quickView(${p.id})">Quick view</button>
-          </div>
-        `;
-        grid.appendChild(el);
-      });
-    }
-
-    function applySearch(){renderProducts();}
-    function resetFilters(){document.getElementById('searchInput').value='';document.getElementById('categoryFilter').value='all';document.getElementById('sortBy').value='default';renderProducts();}
-
-    function addToCart(id){
-      const p = products.find(x=>x.id===id);if(!p) return;
-      if(!cart[id]) cart[id] = {...p, qty:0};
-      cart[id].qty += 1;
-      updateCartUI();
-      animateAdd();
-    }
-
-    function animateAdd(){
-      const btn = document.querySelector('.cart-button');
-      btn.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});
-    }
-
-    function updateCartUI(){
-      const ids = Object.keys(cart);
-      const count = ids.reduce((s,k)=>s+cart[k].qty,0);
-      const total = ids.reduce((s,k)=>s + cart[k].qty*cart[k].price,0);
-      cartCount.textContent = count;
-      cartTotal.textContent = total.toFixed(2);
-      subtotalEl.textContent = total.toFixed(2);
-
-      const list = document.getElementById('cartList');
-      list.innerHTML = '';
-      if(ids.length===0){list.innerHTML = '<div class="muted">No items yet — add something!</div>';return}
-      ids.forEach(k=>{
-        const it = cart[k];
-        const node = document.createElement('div');node.className='cart-item';
-        node.innerHTML = `
-          <img src="${it.img}" alt="${it.title}" />
-          <div style="flex:1">
-            <div style="font-weight:700">${it.title}</div>
-            <div class="muted">₹ ${it.price.toFixed(2)}</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-              <div class="qty-controls">
-                <button class="btn" onclick="changeQty(${it.id}, -1)">-</button>
-                <div style="min-width:28px;text-align:center">${it.qty}</div>
-                <button class="btn" onclick="changeQty(${it.id}, 1)">+</button>
-              </div>
-              <button class="btn" onclick="removeItem(${it.id})">Remove</button>
-            </div>
-          </div>
-        `;
-        list.appendChild(node);
-      });
-    }
-
-    function changeQty(id, delta){
-      if(!cart[id]) return;cart[id].qty += delta;if(cart[id].qty<=0) delete cart[id];updateCartUI();
-    }
-    function removeItem(id){delete cart[id];updateCartUI();}
-
-    function toggleCart(open){
-      const d = document.getElementById('cartDrawer');
-      if(open){d.classList.add('open');d.setAttribute('aria-hidden','false')}else{d.classList.remove('open');d.setAttribute('aria-hidden','true')}
-    }
-
-    function quickView(id){
-      const p = products.find(x=>x.id===id);if(!p) return;alert(p.title + '\n\n' + p.desc + '\n\nPrice: ₹ ' + p.price.toFixed(2));
-    }
-
-    function checkout(){
-      if(Object.keys(cart).length===0){alert('Cart is empty! Add items first.');return}
-      const summary = Object.values(cart).map(i=>`${i.qty}× ${i.title} — ₹ ${ (i.qty*i.price).toFixed(2) }`).join('\n');
-      alert('Checkout (demo)\n\n' + summary + '\n\nSubtotal: ₹ ' + subtotalEl.textContent + '\n\nThank you — this is a demo.');
-      // reset cart for demo
-      cart = {};updateCartUI();toggleCart(false);
-    }
-
-    // keyboard search
-    document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter') applySearch()});
-
-    // init on load
-    init();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
